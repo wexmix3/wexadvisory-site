@@ -227,7 +227,7 @@ export default function AIForCoworkingPage() {
                 },
                 {
                   title: "Finance Dashboard + Close Automation",
-                  terms: "Free for 30 days · Then $1,000 setup + $300/mo",
+                  terms: "Fixed quote · From $3,000",
                   body: (
                     <>
                       For when the close eats days every month and you want every location&apos;s numbers in one

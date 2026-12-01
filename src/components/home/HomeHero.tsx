@@ -22,8 +22,8 @@ export default function HomeHero() {
           Stop running your business out of a spreadsheet.
         </Heading>
         <p className="mx-auto mt-7 max-w-[680px] font-mono text-[14.5px] leading-[1.65] sm:text-[16px]">
-          I build dashboards, reports and AI agents that put your sales, ops and books in one place. Try it free for 30
-          days. Keep it for $1,000 setup and $300 a month.
+          I build dashboards, reports and AI agents that put your sales, ops and books in one place. Start with a free AI
+          audit, and see the price in writing before any work starts.
         </p>
         {/* One primary CTA (Max, 2026-10-30): the audit; the call is a quiet link. */}
         <div className="mt-9 flex flex-col items-center justify-center gap-1 sm:flex-row sm:gap-6">

@@ -65,7 +65,7 @@ const PRINCIPLES = [
   },
   {
     h: "The price is written down first",
-    p: "It runs free for 30 days on your real data. Keep it and it's $1,000 setup and $300 a month, with upkeep and up to 2 hours of changes included. The price and the day-30 date are in writing on day one.",
+    p: "Products like the ops dashboard run free for 30 days on your real data, then $1,500 setup and $500 a month. Custom work gets one fixed price after a free audit, from $3,000. Either way, the price is in writing before work starts.",
   },
   {
     h: "It runs on your tools and your accounts",

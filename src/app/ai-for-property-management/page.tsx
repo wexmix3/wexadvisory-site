@@ -27,13 +27,13 @@ const PAGE_URL = "https://www.wexadvisory.com/ai-for-property-management";
 export const metadata: Metadata = {
   title: "AI for Property Management: Live P&L and Month-End | Wex Advisory",
   description:
-    "AI for property management: one live P&L across every property, month-end packets that build themselves, occupancy beside the numbers. Free for 30 days.",
+    "AI for property management: one live P&L across every property, month-end packets that build themselves, occupancy beside the numbers. Fixed quote after a free audit.",
   alternates: { canonical: PAGE_URL },
   robots: { index: true, follow: true },
   openGraph: {
     title: "AI for Property Management: Live P&L and Month-End | Wex Advisory",
     description:
-      "AI for property management: one live P&L across every property, month-end packets that build themselves, occupancy beside the numbers. Free for 30 days.",
+      "AI for property management: one live P&L across every property, month-end packets that build themselves, occupancy beside the numbers. Fixed quote after a free audit.",
     url: PAGE_URL,
     siteName: "Wex Advisory",
     type: "website",
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "AI for Property Management: Live P&L and Month-End | Wex Advisory",
     description:
-      "AI for property management: one live P&L across every property, month-end packets that build themselves, occupancy beside the numbers. Free for 30 days.",
+      "AI for property management: one live P&L across every property, month-end packets that build themselves, occupancy beside the numbers. Fixed quote after a free audit.",
     images: ["/api/og"],
   }
 };
@@ -242,7 +242,7 @@ export default function AIForPropertyManagementPage() {
                 },
                 {
                   title: "Finance Dashboard + Close Automation",
-                  terms: "Free for 30 days · Then $1,000 setup + $300/mo",
+                  terms: "Fixed quote · From $3,000",
                   body: (
                     <>
                       For when the close eats days every month and you want every property&apos;s numbers in one

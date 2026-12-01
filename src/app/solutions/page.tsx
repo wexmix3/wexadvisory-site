@@ -18,6 +18,8 @@ import { CALENDLY } from "@/components/brand/links";
 import { inlineLink, lede } from "@/components/landing/styles";
 import { serializeJsonLd } from "@/lib/json-ld";
 import {
+  CUSTOM_BUILD_FROM_USD,
+  CUSTOM_TERMS,
   EXTRA_HOUR_USD,
   MIN_TERM_MONTHS,
   MONTHLY_FEE_USD,
@@ -28,7 +30,8 @@ import {
 } from "@/lib/solutions";
 
 // /solutions (2026-11-02): the site sells problems solved, not tools, and
-// publishes the one plan every headline solution runs on. Replaces /products
+// publishes its prices. 2026-11-29: two lanes, products on the plan and
+// custom builds on one fixed quote from CUSTOM_BUILD_FROM_USD. Replaces /products
 // (301 in next.config.mjs); the covers shelf from /products lives on in
 // "Start free". Pricing wording follows the canonical copy in the aios
 // worksheet state/worksheets/solutions-pricing-2026-11-02.md. Never write
@@ -36,7 +39,7 @@ import {
 
 const PAGE_URL = "https://www.wexadvisory.com/solutions";
 const TITLE = "Solutions and pricing | Wex Advisory";
-const DESCRIPTION = `Five problems I fix for growing businesses. Each runs free for ${TRIAL_DAYS} days on your real data, then $${SETUP_FEE_USD.toLocaleString("en-US")} setup and $${MONTHLY_FEE_USD} a month. The checks are free.`;
+const DESCRIPTION = `Five problems I fix for growing businesses. Products run free for ${TRIAL_DAYS} days, then $${SETUP_FEE_USD.toLocaleString("en-US")} setup and $${MONTHLY_FEE_USD} a month. Custom builds get one fixed quote.`;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -67,19 +70,19 @@ const PRICING_ROWS = [
     detail: "Shows where AI would save you money, before you spend any.",
   },
   {
-    step: `${TRIAL_DAYS}-day trial`,
+    step: `Products: ${TRIAL_DAYS}-day trial`,
     price: "Free",
-    detail: `Runs on your real data. The price and the day-${TRIAL_DAYS} date are in writing on day one. Setup work during the trial is free.`,
+    detail: `The ops dashboard, the daily priorities email and Team answers run on your real data first. The price and the day-${TRIAL_DAYS} date are in writing on day one.`,
   },
   {
-    step: "Setup",
+    step: "Products: setup",
     price: usd(SETUP_FEE_USD),
     detail: "Only if you keep it. Half at signing, half at go-live.",
   },
   {
-    step: "Monthly",
+    step: "Products: monthly",
     price: usd(MONTHLY_FEE_USD),
-    detail: `Founding price. Covers upkeep and up to ${MONTHLY_INCLUDED_HOURS} hours of changes a month.`,
+    detail: `Covers upkeep and up to ${MONTHLY_INCLUDED_HOURS} hours of changes a month.`,
   },
   {
     step: "Extra hours",
@@ -89,12 +92,12 @@ const PRICING_ROWS = [
   {
     step: "Minimum",
     price: `${MIN_TERM_MONTHS} months`,
-    detail: "Then month to month.",
+    detail: "Products only. Then month to month.",
   },
   {
     step: "Custom builds",
-    price: "Fixed price",
-    detail: "One price, quoted before work starts. Replaces the setup fee; the monthly plan covers upkeep. Never billed hour by hour.",
+    price: `From ${usd(CUSTOM_BUILD_FROM_USD)}`,
+    detail: CUSTOM_TERMS,
   },
   {
     step: "Training",
@@ -144,7 +147,7 @@ const jsonLdService = {
       {
         "@type": "Offer",
         name: "Monthly plan",
-        description: `Founding price. Covers upkeep and up to ${MONTHLY_INCLUDED_HOURS} hours of changes a month. ${MIN_TERM_MONTHS}-month minimum, then month to month.`,
+        description: `Covers upkeep and up to ${MONTHLY_INCLUDED_HOURS} hours of changes a month. ${MIN_TERM_MONTHS}-month minimum, then month to month.`,
         price: MONTHLY_FEE_USD,
         priceCurrency: "USD",
         priceSpecification: {
@@ -152,6 +155,16 @@ const jsonLdService = {
           price: MONTHLY_FEE_USD,
           priceCurrency: "USD",
           unitText: "MONTH",
+        },
+      },
+      {
+        "@type": "Offer",
+        name: "Custom build",
+        description: CUSTOM_TERMS,
+        priceSpecification: {
+          "@type": "PriceSpecification",
+          minPrice: CUSTOM_BUILD_FROM_USD,
+          priceCurrency: "USD",
         },
       },
     ],
@@ -168,7 +181,7 @@ export default function SolutionsPage() {
           <PageHero
             eyebrow="Solutions"
             title="Pick the problem. I build the fix and keep it running."
-            subhead={`Every solution runs free for ${TRIAL_DAYS} days on your real data. Keep it and it's ${usd(SETUP_FEE_USD)} setup and ${usd(MONTHLY_FEE_USD)} a month, with upkeep and up to ${MONTHLY_INCLUDED_HOURS} hours of changes included.`}
+            subhead={`Products run free for ${TRIAL_DAYS} days on your real data, then ${usd(SETUP_FEE_USD)} setup and ${usd(MONTHLY_FEE_USD)} a month. Custom work gets one fixed quote after a free audit, from ${usd(CUSTOM_BUILD_FROM_USD)}.`}
             primary={{ href: "/audit", label: "Get the free AI audit" }}
             secondary={{ href: CALENDLY, label: "Book a 30-minute call", external: true }}
           >
@@ -193,7 +206,7 @@ export default function SolutionsPage() {
           <Section id="solutions" divider aria-labelledby="solutions-title">
             <Eyebrow>Five solutions</Eyebrow>
             <Heading id="solutions-title" reveal className="max-w-[760px]">
-              Five problems, one plan.
+              Five problems. Two ways to buy.
             </Heading>
             <SolutionRows />
 
@@ -202,7 +215,8 @@ export default function SolutionsPage() {
                 <Eyebrow>Something else?</Eyebrow>
                 <h3 className="text-h3 text-ink">Tell me the problem.</h3>
                 <p className="mb-6 mt-3 text-[16px] leading-relaxed">
-                  One fixed price, quoted before work starts, in place of the setup fee. Never billed hour by hour.
+                  One fixed price, quoted after the free audit and before work starts, from{" "}
+                  {usd(CUSTOM_BUILD_FROM_USD)}. Never billed hour by hour.
                 </p>
                 <div className="mt-auto">
                   <Button
@@ -220,7 +234,8 @@ export default function SolutionsPage() {
                 <h3 className="text-h3 text-ink">Team answers</h3>
                 <p className="mt-3 text-[16px] leading-relaxed">
                   Your team asks a question in plain language and gets the answer from your own documents, with the
-                  page it came from. Same plan price as the solutions above.
+                  page it came from. Priced like the other products: {usd(SETUP_FEE_USD)} setup and{" "}
+                  {usd(MONTHLY_FEE_USD)} a month after a free {TRIAL_DAYS}-day trial.
                 </p>
                 <p className="mb-6 mt-3 font-mono text-[12.5px] leading-relaxed text-muted">
                   What&apos;s inside: Canon · your handbooks, SOPs and contracts
@@ -242,8 +257,9 @@ export default function SolutionsPage() {
                   How pricing works
                 </Heading>
                 <p className={`mt-6 ${lede}`}>
-                  One plan for every solution above. You see it working on your own data before you pay anything, and
-                  the price is in writing on day one.
+                  Products have one published price, and you see them working on your own data before you pay
+                  anything. Custom work gets one fixed quote after the free audit. Either way, the price is in writing
+                  before work starts.
                 </p>
               </div>
               <DataTable
@@ -287,8 +303,8 @@ export default function SolutionsPage() {
                   Tell me which problem costs you most
                 </Heading>
                 <p className={`mt-5 ${lede}`}>
-                  I read every message myself and reply within 24 hours with whether a free trial makes sense and what
-                  it would run on.
+                  I read every message myself and reply within 24 hours with what it would take, what it would run on
+                  and how it is priced.
                 </p>
                 <p className="mt-4 text-[15.5px] leading-relaxed text-muted">
                   Rather talk it through?{" "}

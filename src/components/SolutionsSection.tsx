@@ -1,6 +1,6 @@
 import Button from "@/components/brand/Button";
 import FactList from "@/components/brand/FactList";
-import { PLAN_PRICE_LINE, type SolutionTopic } from "@/lib/solutions";
+import { CUSTOM_PRICE_LINE, PLAN_PRICE_LINE, type SolutionTopic } from "@/lib/solutions";
 
 // The five headline solutions on /solutions (2026-11-02, "solutions, not
 // tools"). Headline rule (Max, 11-02): built for a real business at least
@@ -78,7 +78,7 @@ export const SOLUTIONS: Solution[] = [
     who: "Owners and finance leads who rebuild the same report by hand every month, for one location or several.",
     inside: "QuickBooks · Excel · Google Sheets · GL exports · an AI summary · PDF and Excel packets",
     proof: "Built for a five-location operator: a GL check, a finance dashboard and a close packet per location.",
-    price: PLAN_PRICE_LINE,
+    price: CUSTOM_PRICE_LINE,
     ctas: [
       { label: "See how it works", href: "/automated-reporting" },
       { ...ask("close-the-month", "Or ask about it →"), quiet: true },
@@ -93,7 +93,7 @@ export const SOLUTIONS: Solution[] = [
       "Pages that answer the questions your buyers search for, set up so Google and AI assistants can read and quote them. Your free business profiles on Google and in ChatGPT, claimed and filled in.",
     who: "Local and specialist businesses whose customers search before they call.",
     inside: "Google Search Console · Bing Webmaster Tools · Google Business Profile · ChatGPT business profile · structured data · search volume data · page rewrites",
-    price: PLAN_PRICE_LINE,
+    price: CUSTOM_PRICE_LINE,
     ctas: [ask("found")],
   },
   {

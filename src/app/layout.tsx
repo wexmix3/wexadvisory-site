@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "AI Automation for Growing Businesses | Wex Advisory",
     description:
-      "Dashboards, reporting and AI agents for owner-led businesses: consumer brands, service firms, property managers and more. Free for 30 days, then $1,000 setup and $300 a month.",
+      "Dashboards, reporting and AI agents for owner-led businesses: consumer brands, service firms, property managers and more. Start with a free AI audit; every price is in writing before work starts.",
     url: SITE_URL,
     siteName: "Wex Advisory",
     type: "website",
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "AI Automation for Growing Businesses | Wex Advisory",
     description:
-      "Dashboards, reporting and AI agents for owner-led businesses: consumer brands, service firms, property managers and more. Free for 30 days, then $1,000 setup and $300 a month.",
+      "Dashboards, reporting and AI agents for owner-led businesses: consumer brands, service firms, property managers and more. Start with a free AI audit; every price is in writing before work starts.",
     images: ["/api/og"],
   },
 };

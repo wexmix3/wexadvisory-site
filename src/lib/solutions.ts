@@ -6,8 +6,16 @@
 // state/worksheets/solutions-pricing-2026-11-02.md and ai-audit
 // lib/proposal/terms.ts. Change them there and here together. Never write
 // "retainer", "fixed fee", "billed hourly" or "as needed" in copy.
-export const SETUP_FEE_USD = 1000;
-export const MONTHLY_FEE_USD = 300;
+//
+// Two ways to buy (Max, 2026-11-29). Products have fixed scope and a published
+// price: the ops dashboard, the daily priorities email and Team answers run
+// free for TRIAL_DAYS, then SETUP_FEE_USD + MONTHLY_FEE_USD. Custom builds
+// (month-end close, search visibility, firm builds, anything else) carry no
+// sticker price: one fixed quote after the free audit, never below
+// CUSTOM_BUILD_FROM_USD, half to start and half at go-live, no free trial.
+export const SETUP_FEE_USD = 1500;
+export const MONTHLY_FEE_USD = 500;
+export const CUSTOM_BUILD_FROM_USD = 3000;
 export const MONTHLY_INCLUDED_HOURS = 2;
 export const EXTRA_HOUR_USD = 150;
 export const TRAINING_HOUR_USD = 200;
@@ -18,8 +26,13 @@ export const TEAM_SESSION_USD = TRAINING_HOUR_USD * TEAM_SESSION_HOURS;
 export const TRIAL_DAYS = 30;
 export const MIN_TERM_MONTHS = 3;
 
-// One line for the four plan solutions; the free check says "Free".
-export const PLAN_PRICE_LINE = `Free ${TRIAL_DAYS} days, then $${SETUP_FEE_USD.toLocaleString("en-US")} setup + $${MONTHLY_FEE_USD}/mo`;
+const usd0 = (n: number) => `$${n.toLocaleString("en-US")}`;
+
+// One line for the product solutions, one for custom builds; the free check says "Free".
+export const PLAN_PRICE_LINE = `Free ${TRIAL_DAYS} days, then ${usd0(SETUP_FEE_USD)} setup + ${usd0(MONTHLY_FEE_USD)}/mo`;
+export const CUSTOM_PRICE_LINE = `Fixed quote, from ${usd0(CUSTOM_BUILD_FROM_USD)}`;
+// The custom-build terms in full, for pages that spell them out.
+export const CUSTOM_TERMS = `One fixed price, quoted after the free AI audit and before work starts, from ${usd0(CUSTOM_BUILD_FROM_USD)}. Half to start, half at go-live. Upkeep after launch is quoted with the build. Never billed hour by hour.`;
 
 export const SOLUTION_TOPICS = [
   { id: "daily-priorities", label: "Your day's priorities" },

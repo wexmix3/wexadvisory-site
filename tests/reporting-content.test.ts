@@ -5,7 +5,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import * as content from "../src/components/reporting/content";
-import { EXTRA_HOUR_USD, MONTHLY_FEE_USD, SETUP_FEE_USD, TRIAL_DAYS } from "../src/lib/solutions";
+import { CUSTOM_BUILD_FROM_USD } from "../src/lib/solutions";
 
 const {
   TOOLS_SHIPPED,
@@ -34,18 +34,16 @@ test("no em dashes", () => {
   for (const s of all) assert.ok(!s.includes("—"), `em dash in: ${s}`);
 });
 
-// Reporting is the "Close the month" solution and runs on the site-wide plan
-// (2026-11-02). The page's figures are literals in content.ts; these checks
-// tie them to the plan constants so the two cannot drift apart.
-test("prices match the plan", () => {
+// Reporting is the "Close the month" solution: a custom build since the
+// 2026-11-29 two-lane split (one fixed quote, no free trial). The page's
+// figures are literals in content.ts; these checks tie them to the floor in
+// src/lib/solutions.ts so the two cannot drift apart.
+test("prices match the custom-build floor", () => {
   const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
-  assert.equal(PRICING.setup, usd(SETUP_FEE_USD));
-  assert.equal(PRICING.monthly, usd(MONTHLY_FEE_USD));
-  assert.equal(PRICING.extraHour, usd(EXTRA_HOUR_USD));
-  assert.ok(ANSWER_BLOCK.includes(`${usd(SETUP_FEE_USD)} setup`), "answer block states the setup fee");
-  assert.ok(ANSWER_BLOCK.includes(`${usd(MONTHLY_FEE_USD)} a month`), "answer block states the monthly fee");
-  assert.ok(ANSWER_BLOCK.includes(`${TRIAL_DAYS} days`), "answer block states the free trial");
-  const allowed = new Set([SETUP_FEE_USD, MONTHLY_FEE_USD, EXTRA_HOUR_USD].map(usd));
+  assert.equal(PRICING.from, usd(CUSTOM_BUILD_FROM_USD));
+  assert.ok(ANSWER_BLOCK.includes(`from ${usd(CUSTOM_BUILD_FROM_USD)}`), "answer block states the floor");
+  for (const s of all) assert.ok(!/free for \d+ days|\d+-day trial/i.test(s), `custom work offers no free trial: ${s}`);
+  const allowed = new Set([CUSTOM_BUILD_FROM_USD].map(usd));
   for (const s of all) for (const m of s.match(/\$\d{1,3}(?:,\d{3})*/g) ?? []) assert.ok(allowed.has(m), `unapproved amount ${m} in: ${s}`);
 });
 

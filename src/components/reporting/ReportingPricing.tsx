@@ -5,13 +5,13 @@ import Section from "@/components/brand/Section";
 import StatSheet from "@/components/brand/StatSheet";
 import { PRICING } from "./content";
 
-// 2026-11-02: reporting is the "Close the month" solution on /solutions and
-// runs on the same plan. Figures come from content.ts (tested against
-// src/lib/solutions.ts).
+// Reporting is the "Close the month" solution on /solutions: a custom build
+// since the 2026-11-29 two-lane split, so it shows its floor, not a plan.
+// Figures come from content.ts (tested against src/lib/solutions.ts).
 const TILES = [
-  { figure: "Free", title: "30-day trial", note: PRICING.trial },
-  { figure: PRICING.setup, title: "Setup", note: "Only if you keep it. Half at signing, half at go-live." },
-  { figure: `${PRICING.monthly}/mo`, title: "Monthly", note: "Founding price. Upkeep and up to 2 hours of changes a month." },
+  { figure: "Free", title: "AI audit", note: "Shows whether a report is worth automating before you spend anything." },
+  { figure: `From ${PRICING.from}`, title: "The build", note: "One fixed price, quoted before work starts. Half to start, half at go-live." },
+  { figure: "Quoted", title: "Upkeep", note: "Priced with the build, so you know the running cost up front." },
 ];
 
 export default function ReportingPricing() {

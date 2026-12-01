@@ -63,7 +63,7 @@ Write the numbers down before anyone builds anything. You need five: hours per w
 
 The UK builder lists "No mention of payback" as a red flag when you're [hiring someone to build it](https://www.makeautomations.ai/blog/how-much-does-ai-automation-cost). I'd go further: if a builder can't walk you through that division with your own numbers, don't sign. Quotes swing too much to trust a price on its own. The consulting firm's guide points out that bids for seemingly identical work can [differ by as much as $20,000](https://cloudmotiv.ai/blog/ai-consulting-cost-for-small-business). Payback math is how you compare them.
 
-My own prices are public on [my solutions page](https://www.wexadvisory.com/solutions#pricing): a free 30-day trial on your real data, then $1,000 setup and $300 a month, which covers upkeep and up to 2 hours of changes. Whoever you hire, ask for both numbers. A quote with only a build price leaves out the part that keeps the savings coming.
+My own prices are public on [my solutions page](https://www.wexadvisory.com/solutions#pricing): products run free for 30 days on your real data, then $1,500 setup and $500 a month, which covers upkeep and up to 2 hours of changes. Custom builds get one fixed quote from $3,000, with upkeep quoted alongside. Whoever you hire, ask for both numbers. A quote with only a build price leaves out the part that keeps the savings coming.
 
 ## Which task should I test first?
 

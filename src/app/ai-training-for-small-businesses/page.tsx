@@ -83,7 +83,7 @@ const FAQS = [
   },
   {
     q: "Do we have to buy anything after the training?",
-    a: "No. The plan is yours to use however you like. If you want something on it built, it starts like every other solution: free for 30 days on your real data, with the price in writing on day one.",
+    a: "No. The plan is yours to use however you like. If you want something on it built, it starts like every other solution: a product runs free for 30 days on your real data, and custom work gets one fixed quote. Either way, the price is in writing before work starts.",
   },
   {
     q: "How is training different from consulting?",

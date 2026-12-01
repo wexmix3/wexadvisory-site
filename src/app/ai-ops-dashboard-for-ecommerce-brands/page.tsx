@@ -114,7 +114,7 @@ const FAQS = [
   },
   {
     q: "How long does a build like this take?",
-    a: "The core dashboard and Shopify sync typically ship in the first 1-2 weeks, with agents layered in after. It runs free for 30 days on your real data first. If you keep it, it's $1,000 setup and $300 a month.",
+    a: "The core dashboard and Shopify sync typically ship in the first 1-2 weeks, with agents layered in after. It runs free for 30 days on your real data first. If you keep it, it's $1,500 setup and $500 a month.",
   },
 ];
 
@@ -285,9 +285,9 @@ export default function AIOpsDashboardPage() {
                 </div>
               </Card>
               <Card as="li" padding="lg" className="flex flex-col">
-                <h3 className="text-h3 text-ink">Custom Ops Dashboard + Agents</h3>
+                <h3 className="text-h3 text-ink">Ops Dashboard + Agents</h3>
                 <p className="mt-3">
-                  <Tag>Free for 30 days · Then $1,000 setup + $300/mo</Tag>
+                  <Tag>Free for 30 days · Then $1,500 setup + $500/mo</Tag>
                 </p>
                 <p className="mb-5 mt-4 text-[15.5px] leading-relaxed">
                   For when wholesale, DTC, and lead data need one home, plus agents watching what you don&apos;t have

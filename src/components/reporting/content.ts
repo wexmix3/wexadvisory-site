@@ -8,19 +8,19 @@ export const CALENDLY = "https://calendly.com/maxwexley-wexadvisory/30min";
 export const META = {
   title: "Automated Reporting for Small Businesses | Report Automation | Wex Advisory",
   description:
-    "Automated reporting for small businesses: the report your team rebuilds by hand, built once, run on its own, with an AI summary. Free for 30 days to try.",
+    "Automated reporting for small businesses: the report your team rebuilds by hand, built once, run on its own, with an AI summary. Fixed quote after a free audit.",
 };
 
 export const HERO = {
   eyebrow: "Automated reporting · for small and mid-sized businesses",
   h1: "Automated reporting",
   h1Accent: "for the report someone rebuilds by hand.",
-  sub: "Owners, finance, ops and sales teams send me the report they rebuild every week or month. I build it once so it runs on its own: data pulled from your tools, a plain-English summary of what changed on top, delivered by email, PDF or Excel. Free for 30 days on your real data, then $1,000 setup and $300 a month.",
+  sub: "Owners, finance, ops and sales teams send me the report they rebuild every week or month. I build it once so it runs on its own: data pulled from your tools, a plain-English summary of what changed on top, delivered by email, PDF or Excel. One fixed price after a free audit, from $3,000.",
   proof: "Built for a 5-location coworking operator and a wholesale + DTC brand.",
 };
 
 export const ANSWER_BLOCK =
-  "Automated reporting means a report someone builds by hand every week or month is built once and then runs on its own: the data is pulled from the tools you already use, checked, summarized in plain English and delivered by email, PDF or Excel. I build these for small and mid-sized businesses. It runs free for 30 days on your real data; if you keep it, it's $1,000 setup and $300 a month, which covers upkeep and up to 2 hours of changes.";
+  "Automated reporting means a report someone builds by hand every week or month is built once and then runs on its own: the data is pulled from the tools you already use, checked, summarized in plain English and delivered by email, PDF or Excel. I build these for small and mid-sized businesses. Each build gets one fixed price, quoted after a free audit and before work starts, from $3,000.";
 
 export type Example = {
   team: string;
@@ -167,13 +167,11 @@ export const DELIVERY: readonly { label: string; status: "shipped" | "can-do" }[
   { label: "Slack", status: "can-do" },
 ];
 
-// "Close the month" on /solutions: the same plan as every headline solution.
+// "Close the month" on /solutions: a custom build (2026-11-29 two-lane split),
+// one fixed quote from CUSTOM_BUILD_FROM_USD in src/lib/solutions.ts.
 export const PRICING = {
-  setup: "$1,000",
-  monthly: "$300",
-  extraHour: "$150",
-  trial: "On your real data. The price and the day-30 date are in writing on day one.",
-  terms: "Extra hours are $150. 3-month minimum, then month to month.",
+  from: "$3,000",
+  terms: "Never billed hour by hour. The quote covers the whole build, and you see it before any work starts.",
 } as const;
 
 export const SEND_A_REPORT = {
@@ -190,11 +188,11 @@ export const FAQS: readonly { q: string; a: string }[] = [
   },
   {
     q: "How much does automated reporting cost?",
-    a: "It runs free for 30 days on your real data, and the price is in writing on day one. If you keep it, it's $1,000 setup (half at signing, half at go-live) and $300 a month, which covers upkeep and up to 2 hours of changes. Extra hours are $150.",
+    a: "Each report gets one fixed price, quoted after the free AI audit and before work starts, from $3,000. Half to start, half at go-live. Upkeep after launch is quoted with the build, so you know the running cost before you say yes.",
   },
   {
     q: "How long does it take?",
-    a: "Most reporting builds take 5 to 20 hours of work, so it is usually running on your own data inside the free 30-day trial. At 25N Coworking the first working delivery came 9 hours after kickoff.",
+    a: "Most reporting builds take 5 to 20 hours of work. At 25N Coworking the first working delivery came 9 hours after kickoff.",
   },
   {
     q: "What if our data is messy?",
@@ -206,6 +204,6 @@ export const FAQS: readonly { q: string; a: string }[] = [
   },
   {
     q: "Who maintains it after launch?",
-    a: "I do. The $300 monthly covers upkeep and up to 2 hours of changes a month; extra hours are $150. Every build also comes with a recorded walkthrough and a written guide so your team can run it.",
+    a: "I do. Upkeep is priced with the build, so the monthly cost is in the quote before you say yes. Every build also comes with a recorded walkthrough and a written guide so your team can run it.",
   },
 ];
