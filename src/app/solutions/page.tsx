@@ -271,7 +271,7 @@ export default function SolutionsPage() {
                 ]}
                 rows={PRICING_ROWS.map((r) => ({
                   ...r,
-                  // Keep "$150 an hour" on one line from sm up; phones wrap to fit.
+                  // Keep "$200 an hour" on one line from sm up; phones wrap to fit.
                   price: <span className="sm:whitespace-nowrap">{r.price}</span>,
                 }))}
               />

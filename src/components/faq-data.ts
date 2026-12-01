@@ -13,7 +13,7 @@ export const FAQS = [
   },
   {
     q: "How does pricing work for automation projects?",
-    a: "Products like the ops dashboard and the daily priorities email run free for 30 days on your real data, and the price and the day-30 date are in writing on day one. If you keep one, it's $1,500 setup (half at signing, half at go-live) and $500 a month, which covers upkeep and up to 2 hours of changes; extra hours are $150. The minimum is 3 months, then month to month. Custom work gets one fixed price, quoted after the free AI audit and before work starts, from $3,000: half to start, half at go-live. If the price doesn't make sense for your budget, you're under no obligation.",
+    a: "Products like the ops dashboard and the daily priorities email run free for 30 days on your real data, and the price and the day-30 date are in writing on day one. If you keep one, it's $1,500 setup (half at signing, half at go-live) and $500 a month, which covers upkeep and up to 2 hours of changes; extra hours are $200. The minimum is 3 months, then month to month. Custom work gets one fixed price, quoted after the free AI audit and before work starts, from $3,000: half to start, half at go-live. If the price doesn't make sense for your budget, you're under no obligation.",
   },
   {
     q: "How long does a typical automation project take?",

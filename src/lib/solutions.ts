@@ -17,7 +17,7 @@ export const SETUP_FEE_USD = 1500;
 export const MONTHLY_FEE_USD = 500;
 export const CUSTOM_BUILD_FROM_USD = 3000;
 export const MONTHLY_INCLUDED_HOURS = 2;
-export const EXTRA_HOUR_USD = 150;
+export const EXTRA_HOUR_USD = 200;
 export const TRAINING_HOUR_USD = 200;
 // The half-day team session on /ai-training-for-small-businesses (2026-11-04):
 // the default way to buy training, still priced at the hourly rate.
