@@ -70,7 +70,7 @@ export const SITE_PAGES: SitePage[] = [
       section: "Services",
       title: "Solutions and pricing",
       description:
-        "Five solutions (daily priorities email, all your numbers in one dashboard, month-end close, getting found on Google and in AI answers, a free check for lost money) in two lanes. Products (ops dashboard, daily priorities email) run free for 30 days on real data, then $1,500 setup and $500 a month covering upkeep and up to 2 hours of changes. Custom builds (month-end close, search visibility, anything else) get one fixed quote from $3,000. Training is $200 an hour.",
+        "Five solutions (daily priorities email, all your numbers in one dashboard, month-end close, getting found on Google and in AI answers, a free check for lost money) in two lanes. Products (ops dashboard, daily priorities email) run free for 30 days on real data, then start at $1,500 plus a monthly fee set per business. Custom builds (month-end close, search visibility, anything else) get one fixed quote from $3,000. Training is $200 an hour.",
     },
   },
   {

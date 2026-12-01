@@ -19,26 +19,25 @@ import {
   CUSTOM_BUILD_FROM_USD,
   EXTRA_HOUR_USD,
   MIN_TERM_MONTHS,
-  MONTHLY_FEE_USD,
-  MONTHLY_INCLUDED_HOURS,
-  SETUP_FEE_USD,
+  PRODUCT_FROM_USD,
   TRIAL_DAYS,
 } from "@/lib/solutions";
 
 // 2026-10-29 brand redesign (Phase 2): restyled onto src/components/brand.
 // 2026-11-02: hourly build/maintenance rates replaced by the plan (free trial,
-// setup + monthly). 2026-11-29: two lanes, products on the plan and custom
-// builds on one fixed quote from CUSTOM_BUILD_FROM_USD. Prices come from
+// setup + monthly). 2026-11-29/12-01: two lanes with starting prices only,
+// products from PRODUCT_FROM_USD and custom builds from CUSTOM_BUILD_FROM_USD;
+// the monthly fee is set per client and never published. Prices come from
 // src/lib/solutions.ts, which mirrors the automatic proposals (ai-audit
 // lib/proposal/terms.ts); change them together.
 
 const PAGE_URL = "https://www.wexadvisory.com/ai-consulting-for-small-businesses";
 
 const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
-// A product's first-year cost, for the payback example: setup + 12 months.
-const FIRST_YEAR_USD = SETUP_FEE_USD + 12 * MONTHLY_FEE_USD;
-// The payback example's savings: 6 hours a week at $40 an hour, 52 weeks.
+// The payback example: a build at the custom floor that removes 6 hours a
+// week at $40 an hour (52 weeks). Payback is before the monthly fee.
 const EXAMPLE_YEAR_SAVINGS_USD = 6 * 40 * 52;
+const EXAMPLE_PAYBACK_MONTHS = Math.ceil(CUSTOM_BUILD_FROM_USD / (EXAMPLE_YEAR_SAVINGS_USD / 12));
 
 const PAGE_TITLE = "AI Consultant for Small Business: Costs & How It Works | Wex Advisory";
 const PAGE_DESCRIPTION = `AI consulting for small businesses: what it includes and costs. Most charge $100 to $300 an hour. Mine: a free audit, then one fixed quote from ${usd(CUSTOM_BUILD_FROM_USD)}.`;
@@ -109,7 +108,7 @@ const COST_ROWS = [
   {
     kind: "Monthly plan",
     market: "$1,500 to $8,000 a month",
-    wex: `Products: ${usd(MONTHLY_FEE_USD)} a month plus ${usd(SETUP_FEE_USD)} setup, after a free ${TRIAL_DAYS}-day trial. Upkeep and up to ${MONTHLY_INCLUDED_HOURS} hours of changes included`,
+    wex: `Set for your business and in writing before you commit. Products start at ${usd(PRODUCT_FROM_USD)} after a free ${TRIAL_DAYS}-day trial`,
   },
 ];
 
@@ -148,7 +147,7 @@ const WHO_ITS_FOR = [
 const FAQS = [
   {
     q: "How much does an AI consultant cost for a small business?",
-    a: `Most charge $100 to $300 an hour, or $2,500 to $10,000 for a single project. A custom build from me gets one fixed price, quoted after the free audit and before work starts, from ${usd(CUSTOM_BUILD_FROM_USD)}. Products like the ops dashboard run free for ${TRIAL_DAYS} days on your real data, then ${usd(SETUP_FEE_USD)} setup and ${usd(MONTHLY_FEE_USD)} a month, which covers upkeep and up to ${MONTHLY_INCLUDED_HOURS} hours of changes. The audit that shows whether a project is worth doing is free.`,
+    a: `Most charge $100 to $300 an hour, or $2,500 to $10,000 for a single project. A custom build from me gets one fixed price, quoted after the free audit and before work starts, from ${usd(CUSTOM_BUILD_FROM_USD)}. Products like the ops dashboard run free for ${TRIAL_DAYS} days on your real data and start at ${usd(PRODUCT_FROM_USD)}. The monthly fee for upkeep is set for your business and in writing before you commit. The audit that shows whether a project is worth doing is free.`,
   },
   {
     q: "What does an AI consultant for a small business actually do?",
@@ -156,7 +155,7 @@ const FAQS = [
   },
   {
     q: "How long before an AI project pays for itself?",
-    a: `Compare the first-year cost with what it saves. For a product on my plan, the first year costs ${usd(FIRST_YEAR_USD)} (${usd(SETUP_FEE_USD)} setup plus 12 months at ${usd(MONTHLY_FEE_USD)}). Removing 6 hours a week of $40-an-hour work saves about $1,040 a month, or about ${usd(EXAMPLE_YEAR_SAVINGS_USD)} a year. If the math doesn't work on paper before the build, I'll tell you not to do it.`,
+    a: `Compare the first-year cost with what it saves. Example: a ${usd(CUSTOM_BUILD_FROM_USD)} build that removes 6 hours a week of $40-an-hour work saves about $1,040 a month, or about ${usd(EXAMPLE_YEAR_SAVINGS_USD)} a year, so it pays back in about ${EXAMPLE_PAYBACK_MONTHS} months before the monthly fee. Add the monthly fee to the cost side and check it still works. If the math doesn't work on paper before the build, I'll tell you not to do it.`,
   },
   {
     q: "Can I just use ChatGPT and skip the consultant?",
@@ -164,7 +163,7 @@ const FAQS = [
   },
   {
     q: "Is there a monthly fee?",
-    a: `For products, yes: ${usd(MONTHLY_FEE_USD)} a month after the free ${TRIAL_DAYS}-day trial. It covers upkeep and up to ${MONTHLY_INCLUDED_HOURS} hours of changes a month, and extra hours are ${usd(EXTRA_HOUR_USD)}. The minimum is ${MIN_TERM_MONTHS} months, then month to month. For a custom build, upkeep is quoted with the build, so you know the monthly cost before you say yes.`,
+    a: `Yes, for upkeep and changes after launch. It is set for your business, based on how many systems the work connects and how often it changes, and it is in writing before you commit. Extra hours are ${usd(EXTRA_HOUR_USD)}. Products have a ${MIN_TERM_MONTHS}-month minimum, then month to month.`,
   },
   {
     q: "How is this different from hiring a big consulting firm?",
@@ -279,11 +278,10 @@ export default function AIConsultingPage() {
                 <p className="mt-6 text-[16px] leading-relaxed">
                   A custom build gets one fixed price, quoted after the free audit and before work starts, from{" "}
                   {usd(CUSTOM_BUILD_FROM_USD)}: half to start, half at go-live. Products like the ops dashboard run
-                  free for {TRIAL_DAYS} days on your real data first, with the price and the day-{TRIAL_DAYS} date in
-                  writing on day one. If you keep one, setup is {usd(SETUP_FEE_USD)} (half at signing, half at go-live)
-                  and the monthly is {usd(MONTHLY_FEE_USD)}, covering upkeep and up to {MONTHLY_INCLUDED_HOURS} hours of
-                  changes. Extra hours are {usd(EXTRA_HOUR_USD)}. The minimum is {MIN_TERM_MONTHS} months, then month to
-                  month.{" "}
+                  free for {TRIAL_DAYS} days on your real data first and start at {usd(PRODUCT_FROM_USD)} if you keep
+                  one. The monthly fee for upkeep and changes is set for your business and in writing before you
+                  commit. Extra hours are {usd(EXTRA_HOUR_USD)}. Products have a {MIN_TERM_MONTHS}-month minimum, then
+                  month to month.{" "}
                   <a href="/solutions#pricing" className={inlineLink}>
                     See how pricing works
                   </a>
@@ -311,12 +309,11 @@ export default function AIConsultingPage() {
             <div className="mt-4 rounded-[12px] border border-ink/15 bg-selection/60 p-6 sm:p-8">
               <h3 className="text-h3 text-ink">The payback check</h3>
               <p className="mt-3 max-w-[820px] text-[16px] leading-relaxed">
-                Compare the first-year cost with what it saves. Example: a product on my plan costs{" "}
-                {usd(FIRST_YEAR_USD)} in its first year ({usd(SETUP_FEE_USD)} setup plus 12 months at{" "}
-                {usd(MONTHLY_FEE_USD)}). If it removes 6 hours a week of work worth $40 an hour, that&apos;s about
-                $1,040 a month, or about {usd(EXAMPLE_YEAR_SAVINGS_USD)} in the first year, about{" "}
-                {usd(EXAMPLE_YEAR_SAVINGS_USD - FIRST_YEAR_USD)} more than it costs. If the math doesn&apos;t work on
-                paper, don&apos;t build it.
+                Compare the first-year cost with what it saves. Example: a {usd(CUSTOM_BUILD_FROM_USD)} build that
+                removes 6 hours a week of work worth $40 an hour saves about $1,040 a month, or about{" "}
+                {usd(EXAMPLE_YEAR_SAVINGS_USD)} a year, so it pays back in about {EXAMPLE_PAYBACK_MONTHS} months before
+                the monthly fee. Add the monthly fee to the cost side and check it still works. If the math
+                doesn&apos;t work on paper, don&apos;t build it.
               </p>
             </div>
           </Section>
