@@ -63,7 +63,7 @@ const jsonLdOrg = {
   "@id": `${SITE_URL}/#organization`,
   name: "Wex Advisory",
   url: SITE_URL,
-  logo: `${SITE_URL}/wex-icon-wa.png`,
+  logo: `${SITE_URL}/wex-mark.png`,
   email: "max@wexadvisory.com",
   description:
     "AI automation for owner-led businesses: dashboards, reporting and AI agents across sales channels, operations and the books, plus a free AI Audit and set-scope products.",

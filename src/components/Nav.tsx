@@ -46,7 +46,7 @@ export default function Nav() {
       </a>
       <div className="mx-auto flex h-16 max-w-[1180px] items-center justify-between gap-4">
         <a href="/" className="flex items-center gap-2.5 rounded" aria-label="Wex Advisory, home">
-          <Image src="/wex-icon-wa.png" alt="" width={40} height={27} priority className="h-7 w-auto" />
+          <Image src="/wex-mark.svg" alt="" width={28} height={28} priority unoptimized className="h-7 w-7" />
           <span className="text-[17px] font-bold tracking-[-0.01em] text-ink">Wex Advisory</span>
         </a>
 

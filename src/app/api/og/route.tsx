@@ -1,5 +1,8 @@
 import { ImageResponse } from "next/og";
 
+// The Wex Advisory mark (navy cell, cream W, gold fill handle), same file as /public/wex-mark.svg.
+const MARK = `data:image/svg+xml;utf8,${encodeURIComponent(`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M10 3 H50 Q57 3 57 10 V57 H10 Q3 57 3 50 V10 Q3 3 10 3 Z" fill="#0F1F3D"/><defs><clipPath id="c"><rect x="-50" y="17" width="200" height="200"/></clipPath></defs><path d="M12.6 9 L22.5 42 L30 26 L37.5 42 L47.4 9" fill="none" stroke="#FBF8F1" stroke-width="7.4" stroke-linejoin="miter" stroke-miterlimit="14" clip-path="url(#c)"/><rect x="52.5" y="52.5" width="9" height="9" fill="#C8A84B" stroke="#FBF8F1" stroke-width="2" paint-order="stroke"/></svg>`)}`;
+
 export const runtime = "edge";
 
 const DEFAULT_HEADLINE = "Stop running your business out of a spreadsheet.";
@@ -49,7 +52,6 @@ const CANVAS = "#FBF8F1";
 const INK = "#0F1F3D";
 const MUTED = "#5B6474";
 const GRID = "#E4DED0";
-const GOLD = "#C8A84B";
 
 export async function GET(request: Request) {
   const title = readTitle(request);
@@ -88,7 +90,8 @@ export async function GET(request: Request) {
       >
         {/* Wordmark: mono label with the one gold accent */}
         <div style={{ display: "flex", alignItems: "center", gap: "14px", marginBottom: "44px" }}>
-          <div style={{ width: "12px", height: "12px", backgroundColor: GOLD, borderRadius: "2px" }} />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={MARK} width={44} height={44} alt="" />
           <div style={{ fontFamily: monoFamily, fontSize: "20px", color: MUTED, letterSpacing: "3px", fontWeight: 500 }}>
             WEX ADVISORY
           </div>
