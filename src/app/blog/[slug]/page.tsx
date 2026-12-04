@@ -20,7 +20,7 @@ import { serializeJsonLd } from "@/lib/json-ld";
 
 const SITE_URL = "https://www.wexadvisory.com";
 
-type Props = { params: { slug: string } };
+type Props = { params: Promise<{ slug: string }> };
 
 // Every post is built ahead of time. An unknown slug is a 404, never a
 // request-time render.
@@ -32,8 +32,9 @@ export function generateStaticParams() {
 
 const ogImage = (title: string) => `/api/og?title=${encodeURIComponent(title)}`;
 
-export function generateMetadata({ params }: Props): Metadata {
-  const post = getPost(params.slug);
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const post = getPost(slug);
   if (!post) return {};
 
   const pageUrl = `${SITE_URL}/blog/${post.slug}`;
@@ -95,8 +96,9 @@ const markdownComponents: Components = {
   ),
 };
 
-export default function BlogPostPage({ params }: Props) {
-  const post = getPost(params.slug);
+export default async function BlogPostPage({ params }: Props) {
+  const { slug } = await params;
+  const post = getPost(slug);
   if (!post) notFound();
 
   const pageUrl = `${SITE_URL}/blog/${post.slug}`;

@@ -6,6 +6,8 @@
 // sizes are tuned for Inter Tight 800; check a cover at 150px and 196px wide
 // after changing one. Render with <CoverShelf> / <ProductCover>.
 
+import type { JSX } from "react";
+
 export type CoverData = {
   id: string;
   name: string;

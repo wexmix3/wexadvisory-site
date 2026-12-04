@@ -16,8 +16,13 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-export default function ConfirmPage({ searchParams }: { searchParams: { t?: string } }) {
-  const token = typeof searchParams?.t === "string" ? searchParams.t : "";
+export default async function ConfirmPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ t?: string | string[] }>;
+}) {
+  const { t } = await searchParams;
+  const token = typeof t === "string" ? t : "";
   return (
     <>
       <Nav />

@@ -17,7 +17,7 @@ import { NEWSLETTER_NAME, getAllIssues, getIssue } from "@/lib/newsletter";
 // for readers, not search. Shared links still work and end at the signup.
 const SITE_URL = "https://www.wexadvisory.com";
 
-type Props = { params: { slug: string } };
+type Props = { params: Promise<{ slug: string }> };
 
 export const dynamicParams = false;
 
@@ -25,8 +25,9 @@ export function generateStaticParams() {
   return getAllIssues().map((i) => ({ slug: i.slug }));
 }
 
-export function generateMetadata({ params }: Props): Metadata {
-  const issue = getIssue(params.slug);
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const issue = getIssue(slug);
   if (!issue) return {};
   const title = `${issue.title} | ${NEWSLETTER_NAME} #${issue.number}`;
   return {
@@ -85,8 +86,9 @@ const markdownComponents: Components = {
   ),
 };
 
-export default function IssuePage({ params }: Props) {
-  const issue = getIssue(params.slug);
+export default async function IssuePage({ params }: Props) {
+  const { slug } = await params;
+  const issue = getIssue(slug);
   if (!issue) notFound();
 
   return (

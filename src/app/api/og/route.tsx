@@ -36,10 +36,12 @@ type OgFont = { name: string; data: ArrayBuffer; weight: 500 | 800; style: "norm
 async function loadGoogleFont(family: string, weight: 500 | 800, text: string): Promise<OgFont | null> {
   try {
     const url = `https://fonts.googleapis.com/css2?family=${family.replace(/ /g, "+")}:wght@${weight}&text=${encodeURIComponent(text)}`;
-    const css = await (await fetch(url)).text();
+    // force-cache keeps the Next 14 behaviour: fetch() is uncached by default
+    // since Next 15, which would hit Google Fonts on every uncached render.
+    const css = await (await fetch(url, { cache: "force-cache" })).text();
     const src = css.match(/src: url\((.+?)\) format\('(opentype|truetype)'\)/)?.[1];
     if (!src) return null;
-    const res = await fetch(src);
+    const res = await fetch(src, { cache: "force-cache" });
     if (!res.ok) return null;
     return { name: family, data: await res.arrayBuffer(), weight, style: "normal" };
   } catch {
@@ -136,8 +138,13 @@ export async function GET(request: Request) {
       height: 630,
       ...(fonts.length ? { fonts } : {}),
       // A card drawn with fallback fonts (a Google Fonts hiccup) must not be
-      // cached as immutable; the next request retries the real fonts.
-      ...(fonts.length < 3 ? { headers: { "Cache-Control": "no-store" } } : {}),
+      // cached as immutable; the next request retries the real fonts. The
+      // immutable header is set explicitly: since Next 15 ImageResponse
+      // defaults to "public, max-age=0, must-revalidate".
+      headers: {
+        "Cache-Control":
+          fonts.length < 3 ? "no-store" : "public, immutable, no-transform, max-age=31536000",
+      },
     }
   );
 }
