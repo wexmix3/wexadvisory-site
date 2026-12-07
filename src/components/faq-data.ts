@@ -19,6 +19,12 @@ export const FAQS = [
     q: "How long does a typical automation project take?",
     a: "It varies by scope. Simple automations (a single workflow or integration) typically take 1–2 weeks from kickoff to handoff. More complex projects with multiple systems can take 3–4 weeks. The timeline comes in writing with the price.",
   },
+  {
+    // Same five promises as ai-audit lib/proposal/terms.ts BEFORE_GO_LIVE and
+    // aios context/wex-delivery-standard.md (2026-12-06). Change all three together.
+    q: "What if the AI makes a mistake?",
+    a: "Nothing goes live until it has been tested. Before launch, I check the build against real past examples from your business, then it runs alongside your team for about a week so you can compare its work with theirs. Anything that moves money, messages a customer or can't be undone waits for someone on your team to approve it. Every AI account it uses has a hard monthly spending cap, and it keeps a log of what it did and why, so any mistake can be traced and fixed.",
+  },
   // General
   {
     q: "Is my information kept confidential?",
