@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "AI Automation for Growing Businesses | Wex Advisory",
     description:
-      "Dashboards, reporting and AI agents for owner-led businesses: consumer brands, service firms, property managers and more. Start with a free AI audit; every price is in writing before work starts.",
+      "AI consultancy that builds dashboards, reporting and AI agents for owner-led businesses: consumer brands, service firms, property managers and more. Start with a free AI audit; every price is in writing before work starts.",
     url: SITE_URL,
     siteName: "Wex Advisory",
     type: "website",
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "AI Automation for Growing Businesses | Wex Advisory",
     description:
-      "Dashboards, reporting and AI agents for owner-led businesses: consumer brands, service firms, property managers and more. Start with a free AI audit; every price is in writing before work starts.",
+      "AI consultancy that builds dashboards, reporting and AI agents for owner-led businesses: consumer brands, service firms, property managers and more. Start with a free AI audit; every price is in writing before work starts.",
     images: ["/api/og"],
   },
 };
@@ -66,7 +66,7 @@ const jsonLdOrg = {
   logo: `${SITE_URL}/wex-mark.png`,
   email: "max@wexadvisory.com",
   description:
-    "AI automation for owner-led businesses: dashboards, reporting and AI agents across sales channels, operations and the books, plus a free AI Audit and set-scope products.",
+    "AI consultancy in New York City that builds dashboards, reporting and AI agents for owner-led businesses across sales channels, operations and the books, plus a free AI Audit and set-scope products.",
   priceRange: "$$",
   areaServed: [
     { "@type": "Country", name: "United States" },
