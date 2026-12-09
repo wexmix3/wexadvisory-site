@@ -227,6 +227,18 @@ export const SITE_PAGES: SitePage[] = [
     },
   },
   {
+    path: "/ai-for-commercial-lenders",
+    lastModified: "2026-12-07",
+    changeFrequency: "monthly",
+    priority: 0.7,
+    llms: {
+      section: "Industries",
+      title: "AI for Commercial Lenders and Equipment Finance Firms",
+      description:
+        "A deal desk for small finance firms: a daily list of businesses that may need financing from public signals, follow-up on every open application with rep approval, and document collection that builds a first-draft credit memo packet. One fixed price after a 30-minute call.",
+    },
+  },
+  {
     path: "/faq",
     lastModified: "2026-11-02",
     changeFrequency: "monthly",

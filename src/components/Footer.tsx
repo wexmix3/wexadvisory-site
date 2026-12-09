@@ -41,6 +41,7 @@ const GUIDES: FooterLink[] = [
   { href: "/ai-for-coworking-spaces", label: "AI for Coworking" },
   { href: "/ai-for-property-management", label: "AI for Property Management" },
   { href: "/ai-automation-for-law-firms", label: "AI for Law Firms" },
+  { href: "/ai-for-commercial-lenders", label: "AI for Commercial Lenders" },
 ];
 
 const LINK = "inline-flex min-h-8 items-center text-ink underline-offset-4 hover:underline";
