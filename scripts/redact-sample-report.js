@@ -1,5 +1,8 @@
 // Run: node scripts/redact-sample-report.js
 // Takes the real 25N report PDFs, redacts all company names, combines into public/sample-report.pdf
+// One-off tool. pdfjs-dist was removed from devDependencies on 2026-12-09 (its optional
+// canvas add-on pulled in the critical tar and high node-pre-gyp alerts). To run this again:
+// npm install --no-save pdfjs-dist@3 && node scripts/redact-sample-report.js
 
 const { PDFDocument, rgb } = require("pdf-lib");
 const pdfjsLib = require("pdfjs-dist/legacy/build/pdf.js");
