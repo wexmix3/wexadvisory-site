@@ -37,6 +37,8 @@ export async function POST(req: NextRequest) {
   // /solutions form: the topic picked in its select, only if it is a known id.
   let solutionsTopic: string | null = null;
   let viaSite = false;
+  // Attribution tag (e.g. utm_source=video-v01), only [a-z0-9-] so it is safe in a subject line.
+  let utm: string | null = null;
   try {
     const body = await req.json();
     name    = String(body.name    ?? "").trim();
@@ -50,6 +52,7 @@ export async function POST(req: NextRequest) {
     isSolutions = body.source === "solutions";
     solutionsTopic = isSolutions ? topicLabel(body.topic) : null;
     viaSite = body.via === "site";
+    utm = /^[a-z0-9-]{1,40}$/i.test(String(body.utm ?? "")) ? String(body.utm) : null;
     if (!name || !email || !message) throw new Error("Missing required fields");
     if (!email.includes("@")) throw new Error("Invalid email");
   } catch (err) {
@@ -197,7 +200,7 @@ export async function POST(req: NextRequest) {
   try {
     await sendEmail(
       "max@wexadvisory.com",
-      `${isReporting ? "[Reporting] " : isInvoiceCheck ? (viaSite ? "[Invoice check, from site] " : "[Invoice check] ") : isCardFeeCheck ? "[Card fee check] " : isCanon ? "[Canon] " : isSolutions ? (solutionsTopic ? `[Solutions: ${solutionsTopic}] ` : "[Solutions] ") : ""}New inquiry from ${name}${company ? ` at ${company}` : ""}`,
+      `${isReporting ? "[Reporting] " : isInvoiceCheck ? (viaSite ? "[Invoice check, from site] " : "[Invoice check] ") : isCardFeeCheck ? "[Card fee check] " : isCanon ? "[Canon] " : isSolutions ? (solutionsTopic ? `[Solutions: ${solutionsTopic}] ` : "[Solutions] ") : ""}New inquiry from ${name}${company ? ` at ${company}` : ""}${utm ? ` [${utm}]` : ""}`,
       notificationHtml
     );
 

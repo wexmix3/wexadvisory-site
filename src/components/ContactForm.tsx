@@ -9,8 +9,12 @@ type State = "idle" | "submitting" | "success" | "error";
 
 // Site links to /invoice-check carry ?from=site; the letters' QR code opens the
 // bare URL. The tag keeps web requests out of the letter test's reply count.
-function fromSite(): { via?: "site" } {
-  return new URLSearchParams(window.location.search).get("from") === "site" ? { via: "site" } : {};
+// Demo videos link with ?utm_source=video-vNN (2026-12-10): passed as `utm` so the
+// request email says which video it came from. Only [a-z0-9-], 40 chars max.
+function fromSite(): { via?: "site"; utm?: string } {
+  const q = new URLSearchParams(window.location.search);
+  const utm = q.get("utm_source") ?? "";
+  return { ...(q.get("from") === "site" ? { via: "site" as const } : {}), ...(/^[a-z0-9-]{1,40}$/i.test(utm) ? { utm } : {}) };
 }
 
 // Form only (2026-10-16): the page that renders it owns the #contact section,
