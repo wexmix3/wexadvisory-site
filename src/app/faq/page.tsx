@@ -6,7 +6,9 @@ import FaqList from "@/components/brand/FaqList";
 import PageHero from "@/components/brand/PageHero";
 import RevealScope from "@/components/brand/RevealScope";
 import Section from "@/components/brand/Section";
-import { FAQS } from "@/components/faq-data";
+import Eyebrow from "@/components/brand/Eyebrow";
+import Heading from "@/components/brand/Heading";
+import { BUYER_FAQS, FAQS } from "@/components/faq-data";
 
 // The homepage FAQ moved here on 2026-10-30 to shorten the phone homepage
 // (12.2 screens; Max OK'd the move). Same Q&As (faq-data.ts) and the same
@@ -23,7 +25,7 @@ export const metadata: Metadata = {
 const jsonLdFaq = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: FAQS.map((f) => ({
+  mainEntity: [...BUYER_FAQS, ...FAQS].map((f) => ({
     "@type": "Question",
     name: f.q,
     acceptedAnswer: { "@type": "Answer", text: f.a },
@@ -49,8 +51,23 @@ export default function FaqPage() {
               </p>
             }
           />
-          <Section id="faq" width="narrow">
-            <FaqList items={FAQS} />
+          <Section id="hiring" width="narrow">
+            <Eyebrow>Hiring Help With AI</Eyebrow>
+            <Heading size="h2-sm" reveal>
+              Who to hire, and for what
+            </Heading>
+            <div className="mt-8">
+              <FaqList items={BUYER_FAQS} defaultOpen="all" />
+            </div>
+          </Section>
+          <Section id="faq" width="narrow" divider>
+            <Eyebrow>Working Together</Eyebrow>
+            <Heading size="h2-sm" reveal>
+              What working together looks like
+            </Heading>
+            <div className="mt-8">
+              <FaqList items={FAQS} />
+            </div>
           </Section>
           <CtaBand title="Want a straight answer for your business?" primary={{ href: "/audit", label: "Get your free AI Audit →" }} />
         </RevealScope>

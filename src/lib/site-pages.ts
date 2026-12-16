@@ -98,6 +98,18 @@ export const SITE_PAGES: SitePage[] = [
     },
   },
   {
+    path: "/ai-consultant-nyc",
+    lastModified: "2026-12-16",
+    changeFrequency: "monthly",
+    priority: 0.8,
+    llms: {
+      section: "Services",
+      title: "AI Consultant in NYC",
+      description:
+        "AI consulting for New York small businesses with 1 to 30 people, from a one-person practice in Manhattan: a free AI audit, then one fixed quote before any build, from $3,000. Includes what small businesses still do by hand, from the Manual Work Index.",
+    },
+  },
+  {
     path: "/automated-reporting",
     lastModified: "2026-11-02",
     changeFrequency: "monthly",
@@ -240,13 +252,13 @@ export const SITE_PAGES: SitePage[] = [
   },
   {
     path: "/faq",
-    lastModified: "2026-11-02",
+    lastModified: "2026-12-16",
     changeFrequency: "monthly",
     priority: 0.5,
     llms: {
       section: "Contact",
       title: "FAQ",
-      description: "What gets automated, what it costs, timelines and what happens after launch.",
+      description: "Who to hire for AI set-up, bookkeeping automation, Shopify back-office work and an AI audit, plus what gets automated, what it costs, timelines and what happens after launch.",
     },
   },
   {

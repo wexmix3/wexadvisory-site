@@ -379,7 +379,11 @@ export default function AIConsultingPage() {
               ]}
             />
             <p className="mt-8 max-w-[760px] text-[16px] leading-relaxed">
-              Work is usually scoped to an industry or a team. If you run property management, see{" "}
+              Based in New York? See{" "}
+              <a href="/ai-consultant-nyc" className={inlineLink}>
+                AI consultant in NYC
+              </a>
+              . Work is usually scoped to an industry or a team. If you run property management, see{" "}
               <a href="/ai-for-property-management" className={inlineLink}>
                 AI for property management
               </a>
