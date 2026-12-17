@@ -26,7 +26,7 @@ import INDEX from "@/lib/manual-work-index-2026.json";
 //
 // Rules for this page: no invented claims. Every number comes from the Manual
 // Work Index JSON, src/lib/solutions.ts, or the public /work page. The index
-// is a national sample of small-business websites, not an NYC survey, and the
+// is a sample of small-business websites, not an NYC survey, and the
 // copy says so. Prices: starting prices only; the monthly fee is never
 // published. Client names only as they already appear on /work.
 
@@ -35,7 +35,7 @@ const PAGE_URL = "https://www.wexadvisory.com/ai-consultant-nyc";
 const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
 
 const PAGE_TITLE = "AI Consultant in NYC for Small Businesses | Wex Advisory";
-const PAGE_DESCRIPTION = `New York AI consultant for small businesses: a free AI audit, then one fixed quote from ${usd(CUSTOM_BUILD_FROM_USD)}. Built and supported by one person in Manhattan.`;
+const PAGE_DESCRIPTION = `New York AI consultant for small businesses: a free AI audit, then one fixed quote from ${usd(CUSTOM_BUILD_FROM_USD)}. Built and supported by one person in New York City.`;
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -61,8 +61,8 @@ export const metadata: Metadata = {
 
 const [first, second, third] = INDEX.tasks;
 
-// Industries that are common in New York and large enough in the index
-// (30+ businesses) to quote. Figures are the index's own, not NYC-only.
+// Six industries from the index (each 30+ businesses) that this practice
+// serves. Figures are the index's own, not NYC-only.
 const NYC_INDUSTRIES = [
   "Law firms",
   "Property management companies",
@@ -127,7 +127,7 @@ const WHAT_GETS_BUILT = [
 const FAQS = [
   {
     q: "Who can set up AI for my small business in NYC?",
-    a: `Wex Advisory, run by Max Wexley in Manhattan, sets up AI for New York small businesses with 1 to 30 people. It starts with a free AI audit that ranks the tasks worth automating by what they cost you. If one is worth building, you get one fixed quote before work starts, from ${usd(CUSTOM_BUILD_FROM_USD)} for a custom build. Products like the ops dashboard run free for ${TRIAL_DAYS} days on your real data, then start at ${usd(PRODUCT_FROM_USD)}. The same person scopes, builds and supports the work.`,
+    a: `Wex Advisory, run by Max Wexley in New York City, sets up AI for New York small businesses with 1 to 30 people. It starts with a free AI audit that ranks the tasks worth automating by what they cost you. If one is worth building, you get one fixed quote before work starts, from ${usd(CUSTOM_BUILD_FROM_USD)} for a custom build. Products like the ops dashboard run free for ${TRIAL_DAYS} days on your real data, then start at ${usd(PRODUCT_FROM_USD)}. The same person scopes, builds and supports the work.`,
   },
   {
     q: "How much does an AI consultant cost in New York?",
@@ -135,15 +135,15 @@ const FAQS = [
   },
   {
     q: "Is Wex Advisory an AI automation agency?",
-    a: "No. It is a one-person practice. There is no account manager or junior team: the person you talk to is the person who builds and supports your system. Larger New York agencies suit companies that need a team of engineers; Wex Advisory is sized for owner-led businesses.",
+    a: "No. It is a one-person practice. There is no account manager or junior team: the person you talk to is the person who builds and supports your system.",
   },
   {
     q: "Which New York businesses get the most from AI automation?",
-    a: `Businesses where the same task is done by hand every day. In the Wex Advisory Manual Work Index, ${first.pct}% of ${INDEX.businesses} small-business websites suggested ${first.task.toLowerCase()} is still done by hand, and ${second.pct}% suggested the same for ${second.task.toLowerCase()}. Law firms, property managers, real estate agencies, financial advisors, dental offices and gyms are all common in New York and all show up in that data.`,
+    a: `Businesses where the same task is done by hand every day. In the Wex Advisory Manual Work Index, ${first.pct}% of ${INDEX.businesses} small-business websites suggested ${first.task.toLowerCase()} is still done by hand, and ${second.pct}% suggested the same for ${second.task.toLowerCase()}. Law firms, property managers, real estate agencies, financial advisors, dental offices and gyms all show up in that data.`,
   },
   {
     q: "Do I need to be in New York to work with you?",
-    a: "No. Wex Advisory is based in New York City and most work happens over video calls and shared documents, so businesses anywhere in the US can work with it the same way.",
+    a: "No. Wex Advisory is based in New York City and has built systems for a business in Chicago and Dallas-Fort Worth. The free AI audit is done online.",
   },
 ];
 
@@ -184,7 +184,7 @@ export default function AIConsultantNYCPage() {
             title="An AI consultant in NYC for small businesses"
             subhead={
               <p>
-                Wex Advisory is an AI consulting practice in Manhattan for New York businesses with 1 to 30 people. I
+                Wex Advisory is an AI consulting practice in New York City for New York businesses with 1 to 30 people. I
                 find the work your team still does by hand, build the automation on the tools you already use, and
                 support it after launch. The first step, an AI audit, is free. Every build gets one fixed price in
                 writing before work starts, from {usd(CUSTOM_BUILD_FROM_USD)}.
@@ -225,8 +225,8 @@ export default function AIConsultantNYCPage() {
                 Manual Work Index 2026
               </a>{" "}
               read {INDEX.businesses} small-business websites and recorded the work each one most likely still does
-              by hand. It is a read of public websites, not an NYC survey, but the industries below are all common
-              in New York.
+              by hand. It is a read of public websites, not an NYC survey. Each industry below had at least 30
+              businesses in the sample.
             </p>
             <StatSheet
               className="mt-10"
@@ -235,7 +235,7 @@ export default function AIConsultantNYCPage() {
             />
             <DataTable
               className="mt-10"
-              caption={`What each industry most often still does by hand (Manual Work Index 2026, ${INDEX.businesses} small businesses)`}
+              caption={`What each industry most often still does by hand (share of businesses in that industry; Manual Work Index 2026, ${INDEX.businesses} small businesses in total)`}
               columns={[
                 { key: "industry", label: "Industry", rowHeader: true },
                 { key: "top", label: "Most common manual task" },

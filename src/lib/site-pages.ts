@@ -106,7 +106,7 @@ export const SITE_PAGES: SitePage[] = [
       section: "Services",
       title: "AI Consultant in NYC",
       description:
-        "AI consulting for New York small businesses with 1 to 30 people, from a one-person practice in Manhattan: a free AI audit, then one fixed quote before any build, from $3,000. Includes what small businesses still do by hand, from the Manual Work Index.",
+        "AI consulting for New York small businesses with 1 to 30 people, from a one-person practice in New York City: a free AI audit, then one fixed quote before any build, from $3,000. Includes what small businesses still do by hand, from the Manual Work Index.",
     },
   },
   {
