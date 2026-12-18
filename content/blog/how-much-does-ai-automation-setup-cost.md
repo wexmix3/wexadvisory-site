@@ -1,10 +1,14 @@
 ---
-title: "How Much Does It Cost to Hire Someone to Set Up AI Automation?"
-description: "What a small business really pays to have AI automation built: setup fees, hourly rates, usage costs after launch, and how to compare quotes line by line."
+title: "How Much Does AI Automation Cost? From $1,500 (2026 Prices)"
+description: "AI automation cost in 2026: my prices start at $1,500 for a ready-made automation and $3,000 for a custom build. Plus running costs and how to compare quotes."
 date: 2026-10-12
-updated: 2026-10-12
-answer: "Most small businesses should budget about $5,000 to $15,000 for a first meaningful AI automation project. A simple automation built on off-the-shelf tools can cost $1,000 to $3,000, and complex multi-system builds can reach $25,000 or more. After launch you also pay monthly software and usage fees, so ask for setup, support and software priced separately."
+updated: 2026-12-18
+answer: "I charge from $1,500 to set up a ready-made automation, after a free 30-day trial, and from $3,000 for a custom build, as one fixed quote. A monthly fee covers upkeep. It is set for your business and in writing before you commit. Industry guides put a first project at $5,000 to $15,000."
 faqs:
+  - q: "Is there a free trial?"
+    a: "On ready-made automations, yes. You get 30 days free on your real data, and the $1,500 setup is only due if you keep it. Custom builds have no trial. They start with the free AI audit and one fixed quote."
+  - q: "How much is the monthly fee?"
+    a: "It depends on how many systems the work connects, how often it runs and how much you expect to change, so I set it per business. You get it in writing before you commit."
   - q: "Can I start with just one workflow?"
     a: "Yes, and I'd recommend it. A single bounded process keeps the cost low and shows you whether the automation actually saves time before you spend more."
   - q: "Who should own the software accounts?"
@@ -27,11 +31,21 @@ sources:
 draft: false
 ---
 
-I build AI automations for small businesses. Price is the first thing owners ask about, so here is how I'd read any quote, mine included.
+I build AI automations for small businesses. Price is the first thing owners ask about, so my prices come first. After that, here is how I'd read any quote, mine included.
+
+## How much does AI automation cost?
+
+My prices start at $1,500 for a ready-made automation and $3,000 for a custom build. Both come with a monthly fee for upkeep after launch.
+
+- **Ready-made automations** (a dashboard with all your numbers in one place, a daily priorities email, answers for your team): free for 30 days on your real data. If you keep it, setup starts at $1,500, half at signing and half at go-live. There is a 3-month minimum, then month to month.
+- **Custom builds** (closing the month, getting found on Google and in AI answers, anything else): one fixed quote after the free AI audit, starting at $3,000. Half to start, half at go-live. No free trial.
+- **The monthly fee** covers upkeep and changes. It is set for your business, based on how many systems the work connects, how often it runs and how much you expect to change. You get it in writing before you commit.
+
+Every line is on my [pricing page](/solutions#pricing). The rest of this post is how that compares with the market and what to check in anyone's quote.
 
 ## How much does it cost to hire someone to set up AI automation?
 
-For a first project, plan on a few thousand dollars in setup and then a monthly bill for software and usage. One small-business cost guide says to [budget $5,000 to $15,000 for a first meaningful AI automation project](https://marathon.limited/insights/calculate-true-ai-automation-costs-small-business-investment-planning). The same guide puts simple automations built on off-the-shelf tools at $1,000 to $3,000, and says complex multi-system integrations can reach $25,000 or more. That lines up with how I scope work: one bounded process first, then decide if a second one is worth it.
+For a first project elsewhere, plan on a few thousand dollars in setup and then a monthly bill for software and usage. One small-business cost guide says to [budget $5,000 to $15,000 for a first meaningful AI automation project](https://marathon.limited/insights/calculate-true-ai-automation-costs-small-business-investment-planning). The same guide puts simple automations built on off-the-shelf tools at $1,000 to $3,000, and says complex multi-system integrations can reach $25,000 or more. That lines up with how I scope work: one bounded process first, then decide if a second one is worth it.
 
 The price moves with how many of your systems the automation has to touch, and with how much the output needs checking before it can act without you. Dropping a form submission into a spreadsheet is a small job. Reading loose customer emails, working out what each one wants, and changing records based on that is a much bigger one, because every step where the AI interprets something needs a guard around it.
 
@@ -59,7 +73,13 @@ I found this in my own tooling. My outreach tool was spending paid email-lookup 
 
 Same services, same lookups, just in a different order. You pay a builder to catch that, and no quote will show it.
 
-Well-built runs can also be very cheap. A dry run of my content pipeline that pulled 3 well-formed items cost $0.0265 in model calls.
+Well-built runs can also be very cheap. Here are real numbers from automations I run for my own business:
+
+- My weekly search report checks where my site shows up on Google, Google Maps and ChatGPT. Each run costs between 15 and 26 cents in data and AI fees.
+- A dry run of my content pipeline that pulled 3 well-formed items cost $0.0265 in model calls.
+- The AI calls my scheduled automations logged in November added up to about $9.60 for the month. I set a $25 monthly cap so nothing can run away.
+
+Running costs like these are small next to setup. The monthly fee is mostly for someone watching the automation and fixing it when something around it changes.
 
 Security belongs in the cost conversation too. When I built a private voice-agent demo for my site, I kept the API key on the server and rate-limited the session route to 3 calls per 10 minutes per IP. An open endpoint with no limit lets a stranger run up your bill. Ask whoever builds yours what stops that from happening.
 
