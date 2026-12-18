@@ -17,7 +17,9 @@ export const NEWSLETTER_PITCH =
 export const NEWSLETTER_CADENCE = "One email every Tuesday. Unsubscribe in one click.";
 
 /** Signup sources the API accepts. Anything else is recorded as "site". */
-export const SIGNUP_SOURCES = ["footer", "blog", "playbooks", "newsletter-page", "issue"] as const;
+// "agent-stack": the unticked opt-in on audit.wexadvisory.com (the free gift
+// in Creator's MBA "The Agent Stack"), sent server-side by the ai-audit app.
+export const SIGNUP_SOURCES = ["footer", "blog", "playbooks", "newsletter-page", "issue", "agent-stack"] as const;
 export type SignupSource = (typeof SIGNUP_SOURCES)[number] | "site";
 export const toSignupSource = (v: unknown): SignupSource =>
   typeof v === "string" && (SIGNUP_SOURCES as readonly string[]).includes(v) ? (v as SignupSource) : "site";

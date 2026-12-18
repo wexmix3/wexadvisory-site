@@ -5,7 +5,7 @@ import NewsletterSignup from "@/components/NewsletterSignup";
 import { NEWSLETTER_CADENCE, NEWSLETTER_NAME, NEWSLETTER_PITCH, type SignupSource } from "@/lib/newsletter";
 
 // The signup card placed after blog posts, on /playbooks and under each issue.
-export default function NewsletterCard({ source }: { source: Exclude<SignupSource, "site"> }) {
+export default function NewsletterCard({ source }: { source: Exclude<SignupSource, "site" | "agent-stack"> }) {
   return (
     <section aria-labelledby={`nl-card-${source}`} className="bg-canvas px-4 pb-4 pt-12 sm:px-8 md:pt-16">
       <Card padding="lg" className="mx-auto max-w-[680px]">

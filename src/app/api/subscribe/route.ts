@@ -1,6 +1,6 @@
 export const dynamic = "force-dynamic";
 
-import { createHash } from "node:crypto";
+import { createHash, timingSafeEqual } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { readSecret } from "@/lib/secret";
 import { signSignupToken } from "@/lib/newsletter-token";
@@ -54,9 +54,22 @@ function confirmBase(req: NextRequest): string {
   return new URL(req.url).origin;
 }
 
+// Our own servers (the ai-audit app's opt-in box) call this route server-side,
+// so every request arrives from a Vercel IP and would share one per-IP limit.
+// A request carrying SIGNUP_PARTNER_KEY skips the per-IP limit only; the
+// per-address limit, the honeypot and the confirm click all still apply.
+function isPartner(req: NextRequest): boolean {
+  const key = readSecret("SIGNUP_PARTNER_KEY");
+  const sent = req.headers.get("x-signup-key")?.trim();
+  if (!key || key.length < 32 || !sent) return false;
+  const a = createHash("sha256").update(key).digest();
+  const b = createHash("sha256").update(sent).digest();
+  return timingSafeEqual(a, b);
+}
+
 export async function POST(req: NextRequest) {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
-  if (limited(ipMap, ip, 5, 10 * 60 * 1000)) {
+  if (!isPartner(req) && limited(ipMap, ip, 5, 10 * 60 * 1000)) {
     return NextResponse.json({ error: "Too many requests. Try again later." }, { status: 429 });
   }
 

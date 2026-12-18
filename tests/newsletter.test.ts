@@ -125,6 +125,48 @@ test("one address gets at most 2 confirm emails an hour, and the 3rd still looks
   assert.equal(calls.length, 2);
 });
 
+test("the agent-stack source is kept, not folded into 'site'", () => {
+  assert.equal(toSignupSource("agent-stack"), "agent-stack");
+});
+
+async function fromOneIp(body: Record<string, unknown>, headers: Record<string, string> = {}) {
+  const { POST } = await import("../src/app/api/subscribe/route");
+  return POST(new Request("http://localhost/api/subscribe", {
+    method: "POST",
+    headers: { "x-forwarded-for": "10.9.9.9", ...headers },
+    body: JSON.stringify(body),
+  }) as never);
+}
+
+test("the partner key lifts the per-IP limit; a wrong or missing key does not", async () => {
+  const KEY = "p".repeat(40);
+  process.env.SIGNUP_PARTNER_KEY = KEY;
+  try {
+    for (let i = 0; i < 8; i++) {
+      const res = await fromOneIp({ email: `partner${i}@example.com`, source: "agent-stack" }, { "x-signup-key": KEY });
+      assert.equal(res.status, 200);
+    }
+    assert.equal(calls.length, 8);
+    // Same IP without the key: limited after 5 in the window.
+    const statuses: number[] = [];
+    for (let i = 0; i < 6; i++) statuses.push((await fromOneIp({ email: `nokey${i}@example.com` }, { "x-signup-key": "wrong" })).status);
+    assert.deepEqual(statuses, [200, 200, 200, 200, 200, 429]);
+  } finally {
+    delete process.env.SIGNUP_PARTNER_KEY;
+  }
+});
+
+test("a partner request still obeys the per-address limit", async () => {
+  const KEY = "q".repeat(40);
+  process.env.SIGNUP_PARTNER_KEY = KEY;
+  try {
+    for (let i = 0; i < 3; i++) await fromOneIp({ email: "same@example.com" }, { "x-signup-key": KEY });
+    assert.equal(calls.length, 2);
+  } finally {
+    delete process.env.SIGNUP_PARTNER_KEY;
+  }
+});
+
 test("a short signing secret is refused as not configured", async () => {
   process.env.NEWSLETTER_SIGNING_SECRET = "short";
   try {

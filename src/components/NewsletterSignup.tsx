@@ -15,7 +15,7 @@ import type { SignupSource } from "@/lib/newsletter";
 // focus moves to the success message because the button it was on goes away.
 type State = "idle" | "submitting" | "sent" | "error";
 
-const FORM_LABEL: Record<Exclude<SignupSource, "site">, string> = {
+const FORM_LABEL: Record<Exclude<SignupSource, "site" | "agent-stack">, string> = {
   footer: "Newsletter signup, footer",
   blog: "Newsletter signup",
   playbooks: "Newsletter signup",
@@ -28,7 +28,7 @@ export default function NewsletterSignup({
   compact = false,
   buttonLabel = "Subscribe",
 }: {
-  source: Exclude<SignupSource, "site">;
+  source: Exclude<SignupSource, "site" | "agent-stack">;
   compact?: boolean;
   buttonLabel?: string;
 }) {
