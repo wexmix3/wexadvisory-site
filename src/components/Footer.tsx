@@ -34,6 +34,7 @@ const START_FREE: FooterLink[] = [
 
 const GUIDES: FooterLink[] = [
   { href: "/ai-consulting-for-small-businesses", label: "AI Consulting" },
+  { href: "/ai-consultant-nyc", label: "AI Consultant NYC" },
   { href: "/ai-solutions-for-small-businesses", label: "AI Solutions" },
   { href: "/ai-integration-for-small-businesses", label: "AI Integration" },
   { href: "/ai-training-for-small-businesses", label: "AI Training" },
