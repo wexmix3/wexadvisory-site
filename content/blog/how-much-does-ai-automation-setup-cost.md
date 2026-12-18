@@ -75,7 +75,7 @@ Same services, same lookups, just in a different order. You pay a builder to cat
 
 Well-built runs can also be very cheap. Here are real numbers from automations I run for my own business:
 
-- My weekly search report checks where my site shows up on Google, Google Maps and ChatGPT. Each run costs between 15 and 26 cents in data and AI fees.
+- My weekly search report checks where my site shows up on Google, Google Maps and ChatGPT. Each run costs 26 cents or less in data and AI fees.
 - A dry run of my content pipeline that pulled 3 well-formed items cost $0.0265 in model calls.
 - The AI calls my scheduled automations logged in November added up to about $9.60 for the month. I set a $25 monthly cap so nothing can run away.
 
